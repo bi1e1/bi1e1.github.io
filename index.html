@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bilel K. | Star Map</title>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Readex+Pro:wght@300..700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b1020;--ink:#e8ecf8;--dim:#8b97ba;--line:#2b3866;--star:#7ef0d0;--glow:#7fd4ff;--panel:#141c38;--hl:rgba(143,125,255,.4);--dots:.5;--wash:rgba(127,212,255,.08);--wash2:rgba(150,110,255,.09);--shadow:rgba(0,0,0,.35);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#2a2e5a;--ink:#eceefb;--dim:#b0b6e0;--line:#4a5090;--star:#9fe6d8;--glow:#a9b8ff;--panel:#363b72;--hl:rgba(255,150,200,.34);--dots:.35;--wash:rgba(222,140,200,.2);--wash2:rgba(120,140,255,.2);--shadow:rgba(8,10,40,.45)}}
@@ -77,7 +77,7 @@ mark:hover{background-size:100% 100%}
 .prose table{border-collapse:collapse;min-width:100%;font-size:.9rem}
 .prose th,.prose td{border:1px solid var(--line);padding:6px 10px;text-align:start;vertical-align:top}
 .prose th{background:var(--bg)}
-.fh{margin:28px 0 10px;font-size:1.2rem}.ftabs{display:flex;flex-wrap:wrap;gap:6px;direction:ltr}.ftabs button{font:inherit;font-size:.85rem;padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--dim);cursor:pointer}.ftabs button:hover{color:var(--ink)}.ftabs button[aria-pressed="true"]{background:var(--panel);color:var(--ink);border-color:var(--glow)}.ftabs button:focus-visible{outline:2px solid var(--glow)}.code{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow:auto;max-height:520px;margin:8px 0 0;font-size:.85rem;line-height:1.6;text-align:left}.code code{font-family:ui-monospace,Consolas,Menlo,monospace}.hl i{font-style:normal}.hl .c{color:var(--dim);font-style:italic}.hl .s{color:var(--star)}.hl .k{color:var(--glow)}.hl .n{color:#f0a8d8}
+.idea .ayah{font-family:"Amiri Quran","Noto Naskh Arabic",serif;font-size:1.6rem;line-height:2.1;text-align:center;margin:6px 0 2px}.idea .ref{text-align:center;color:var(--dim);font-size:.88rem;margin:0 0 16px}.fh{margin:28px 0 10px;font-size:1.2rem}.ftabs{display:flex;flex-wrap:wrap;gap:6px;direction:ltr}.ftabs button{font:inherit;font-size:.85rem;padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--dim);cursor:pointer}.ftabs button:hover{color:var(--ink)}.ftabs button[aria-pressed="true"]{background:var(--panel);color:var(--ink);border-color:var(--glow)}.ftabs button:focus-visible{outline:2px solid var(--glow)}.code{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow:auto;max-height:520px;margin:8px 0 0;font-size:.85rem;line-height:1.6;text-align:left}.code code{font-family:ui-monospace,Consolas,Menlo,monospace}.hl i{font-style:normal}.hl .c{color:var(--dim);font-style:italic}.hl .s{color:var(--star)}.hl .k{color:var(--glow)}.hl .n{color:#f0a8d8}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}mark,.chips li,.legend li,#map [class*="g-"],#map path{transition:none}}
 </style>
 </head>
@@ -120,7 +120,7 @@ var T={
   chips:["Cyber security","AI engineering","IT","Project management"],
   nodes:["Guessing game","Simple project","AI Engineer"],
   ideaT:"Where the idea comes from",
-  ideaP:["Look at the night sky. One star alone is just <mark>a light</mark>.","But when we <mark>link stars together</mark>, they draw a shape, and the shape gives them a <mark>meaning</mark>: a constellation.","This map works the same way. Every star is <mark>a project I build</mark>. Alone, each one is just a project. Linked together, they tell one story: <mark>AI Engineer</mark>."],
+  ref:"Surah An-Nahl, verse 16: “And <mark>by the stars they are guided</mark>.”",ideaP:["For centuries, travelers in the desert and at sea looked at the stars to find their way.","This map is built on that idea. Every star is <mark>a project I build</mark>, and each one is a landmark that guides me toward my goal: <mark>AI Engineer</mark>.","A star does not walk for me, but it shows me the direction. So I follow my stars one by one, and I <mark>go to the goal fast</mark>."],
   how:{t:"How to read the map",p:"The map starts from my <mark>first real projects</mark> and ends at my goal: <mark>AI Engineer</mark>. Each project I finish adds <mark>a new star</mark> on the road.",i:[["k done","Bright star: a finished project. Click it to open its page."],["k goal","Empty ring: the goal at the end of the road."],["l","Solid line: the path already walked."],["l dash","Dashed line: the road still ahead."]]},
   sky:{t:"What is this sky?",p:"These stars are ideas I want to build one day. Each one is <mark>a seed of a project</mark>. When I start building an idea, it moves to the road above and becomes <mark>a project star</mark>. Click a star to read the idea."}},
  ar:{dir:"rtl",lang:"EN",langAria:"التبديل إلى الإنجليزية",themeAria:"تبديل الوضع الفاتح أو الداكن",aria:"خريطة نجوم الطريق إلى مهندس ذكاء اصطناعي",ariaI:"خريطة نجوم الأفكار",
@@ -128,7 +128,7 @@ var T={
   chips:["الأمن السيبراني","هندسة الذكاء الاصطناعي","تقنية المعلومات","إدارة المشاريع"],
   nodes:["لعبة التخمين","مشروع بسيط","مهندس ذكاء اصطناعي"],
   ideaT:"من أين جاءت الفكرة",
-  ideaP:["انظر إلى سماء الليل. النجمة وحدها مجرد <mark>ضوء</mark>.","لكن عندما <mark>نربط النجوم ببعضها</mark> يظهر شكل، وهذا الشكل يعطيها <mark>معنى</mark>: كوكبة.","وهذه الخريطة تعمل بنفس الطريقة. كل نجمة هي <mark>مشروع أبنيه</mark>. وحده مجرد مشروع، ولكن عندما تتصل المشاريع ببعضها تحكي قصة واحدة: <mark>مهندس ذكاء اصطناعي</mark>."],
+  ref:"سورة النحل، الآية 16",ideaP:["منذ قرون، كان المسافرون في الصحراء والبحر ينظرون إلى النجوم ليعرفوا طريقهم.","وهذه الخريطة مبنية على هذه الفكرة. كل نجمة <mark>مشروع أبنيه</mark>، وهي علامة تهديني نحو هدفي: <mark>مهندس ذكاء اصطناعي</mark>.","النجمة لا تمشي عني، لكنها تدلّني على الاتجاه. فأتبع نجومي واحدة بعد أخرى، وأتحرك <mark>نحو هدفي بسرعة</mark>."],
   how:{t:"كيف تقرأ الخريطة",p:"تبدأ الخريطة من <mark>مشاريعي الحقيقية الأولى</mark> وتنتهي عند هدفي: <mark>مهندس ذكاء اصطناعي</mark>. كل مشروع أنهيه يضيف <mark>نجمة جديدة</mark> على الطريق.",i:[["k done","نجمة مضيئة: مشروع مكتمل. اضغط عليها لتفتح صفحته."],["k goal","حلقة فارغة: الهدف في نهاية الطريق."],["l","خط متصل: الطريق الذي قطعته."],["l dash","خط متقطع: الطريق الذي ما زال أمامي."]]},
   sky:{t:"ما هذه السماء؟",p:"هذه النجوم أفكار أريد بناءها يومًا ما. كل واحدة <mark>بذرة مشروع</mark>. وعندما أبدأ ببناء فكرة تنتقل إلى الطريق في الأعلى وتصبح <mark>نجمة مشروع</mark>. اضغط على نجمة لتقرأ الفكرة."}}
 };
@@ -186,7 +186,7 @@ function setText(){
  $("map").setAttribute("aria-label",t.aria);$("map2").setAttribute("aria-label",t.ariaI);
  $("tabP").textContent=t.tabP;$("tabI").textContent=t.tabI;
  $("chips").innerHTML=t.chips.map(function(c){return"<li>"+c+"</li>"}).join("");
- $("idea").innerHTML="<h2>"+t.ideaT+"</h2>"+t.ideaP.map(function(p){return"<p>"+p+"</p>"}).join("");
+ $("idea").innerHTML="<h2>"+t.ideaT+'</h2><p class="ayah" lang="ar" dir="rtl">«وَبِالنَّجْمِ هُمْ يَهْتَدُونَ»</p><p class="ref">'+t.ref+"</p>"+t.ideaP.map(function(p){return"<p>"+p+"</p>"}).join("");
  $("how").innerHTML="<h2>"+t.how.t+"</h2><p>"+t.how.p+"</p><ul class=\"legend\">"+t.how.i.map(function(x){return'<li tabindex="0" data-f="'+FK[x[0]]+'"><i class="'+x[0]+'"></i><span>'+x[1]+"</span></li>"}).join("")+"</ul>";
  $("sky").innerHTML="<h2>"+t.sky.t+"</h2><p>"+t.sky.p+"</p>";
  var bl=$("bLang");bl.textContent=t.lang;bl.setAttribute("aria-label",t.langAria);
