@@ -227,7 +227,7 @@ footer .links{justify-content:center;margin-bottom:12px}
 /* ============ settings you can edit ============ */
 const AGE=20;                                   // shown in the About section
 const GH='bi1e1';                               // your GitHub username: the site reads your repos from here
-const HIDE=['bi1e1'];                           // repos you do NOT want as stars (your profile repo, this website's repo...)
+const HIDE=['bi1e1','bi1e1.github.io'];                           // repos you do NOT want as stars (your profile repo, this website's repo...)
 const SHOW_FORKS=false;                         // true = also show repos you forked
 const MAX_STARS=12;                             // the map shows your newest 12 repos
 const RAW='https://raw.githubusercontent.com/'+GH+'/',GHU='https://github.com/'+GH+'/';
@@ -285,23 +285,35 @@ const CURATED={
  'guessing-game':{n:{en:'Guessing game',ar:'لعبة التخمين'},tags:['Python','Tkinter','CS50P'],files:['guessing-game.py','improve.py','interface_with_ai.py'],
   en:{t:'Number Guessing Game',d:'A Python game where the computer picks a secret number and you find it with hints. Built in three versions that show how the project grew.'},
   ar:{t:'لعبة تخمين الأرقام',d:'لعبة بلغة Python يختار فيها الحاسوب رقمًا سريًا وتجده بمساعدة التلميحات. بُنيت بثلاث نسخ تُظهر كيف كبر المشروع.'}},
- 'simple_project':{n:{en:'Simple project',ar:'مشروع بسيط'},tags:['Python'],files:['phone_search.py','test_phone_search.py'],
+ 'Phone-repo-project':{n:{en:'Phone Search',ar:'البحث برقم الهاتف'},tags:['Python'],files:['phone_search.py','test_phone_search.py'],
   en:{t:'Phone Search',d:'A small Python program that finds a person’s name from a 10-digit phone number.'},
-  ar:{t:'البحث برقم الهاتف',d:'برنامج Python صغير يجد اسم الشخص من رقم هاتفه المكوّن من 10 أرقام.'}}
+  ar:{t:'البحث برقم الهاتف',d:'برنامج Python صغير يجد اسم الشخص من رقم هاتفه المكوّن من 10 أرقام.'}},
+ 'PDF-AI-Agent-':{n:{en:'PDF AI Agent',ar:'وكيل PDF'},tags:['Python','Streamlit','Groq'],files:['main.py'],
+  ar:{t:'وكيل PDF بالذكاء الاصطناعي',d:'تطبيق ترفع فيه ملف PDF وتسأل عن محتواه، فيجيب الذكاء الاصطناعي (Groq) بناءً على نص الملف.'}}
 };
 /* shown only if GitHub can't be reached (offline or rate limit) */
-const FALLBACK=['guessing-game','simple_project'];
+const FALLBACK=['guessing-game','Phone-repo-project','PDF-AI-Agent-'];
 /* Arabic README: put its file name here once you add it to a repo, e.g. CURATED['guessing-game'].readmeAr='README.ar.md' */
 
 let PR=[],LIVE=false,SIG='';
 const slim=r=>({name:r.name,description:r.description||'',fork:!!r.fork,language:r.language||'',topics:r.topics||[],created_at:r.created_at||'',html_url:r.html_url||'',branch:r.default_branch||r.branch||'HEAD'});
-function mkProject(r){const c=CURATED[r.name]||{},pretty=r.name.replace(/[-_.]+/g,' ').replace(/\b\w/g,m=>m.toUpperCase());
- const pick=l=>{const x=c[l]||{};return{t:x.t||pretty,d:x.d||r.description||T[l].noDesc,n:(c.n&&c.n[l])||x.t||pretty}};
- return{slug:r.name,repo:r.name,branch:r.branch||'HEAD',files:null,fb:c.files||null,readmeAr:c.readmeAr||null,tags:c.tags||[r.language].concat(r.topics||[]).filter(Boolean),lang:r.language||'',en:pick('en'),ar:pick('ar')}}
-function applyRepos(list,live){PR=list.filter(r=>r&&!HIDE.includes(r.name)&&(SHOW_FORKS||!r.fork)).sort((a,b)=>String(a.created_at).localeCompare(String(b.created_at))).slice(-MAX_STARS).map(mkProject);LIVE=live;SIG=JSON.stringify(list)}
+function mkProject(r){const c=CURATED[r.name]||{},pretty=r.name.replace(/[-_.]+/g,' ').trim().replace(/\b\w/g,m=>m.toUpperCase());
+ const pick=l=>{const x=c[l]||{};return{t:x.t||pretty,d:x.d||goodDesc(r.description)||SUM[r.name]||r.description||T[l].noDesc,n:(c.n&&c.n[l])||x.t||pretty}};
+ return{slug:r.name,repo:r.name,desc:r.description||'',branch:r.branch||'HEAD',files:null,fb:c.files||null,readmeAr:c.readmeAr||null,tags:c.tags||[r.language].concat(r.topics||[]).filter(Boolean),lang:r.language||'',en:pick('en'),ar:pick('ar')}}
+function applyRepos(list,live){PR=list.filter(r=>r&&!HIDE.some(h=>h.toLowerCase()===String(r.name).toLowerCase())&&!/\.github\.io$/i.test(r.name)&&(SHOW_FORKS||!r.fork)).sort((a,b)=>String(a.created_at).localeCompare(String(b.created_at))).slice(-MAX_STARS).map(mkProject);LIVE=live;SIG=JSON.stringify(list)}
 const fallbackRepos=()=>FALLBACK.map((n,i)=>({name:n,description:'',created_at:'2000-01-0'+(i+1),language:'Python',topics:[],branch:'HEAD'}));
 const REPO_KEY='sm_repos_v1',TTL=30*60*1000;
 function readCache(k){try{const c=JSON.parse(store.get(k)||'null');return c&&c.t&&c.d?c:null}catch(e){return null}}
+/* summaries: GitHub "About" text if it is a real sentence, otherwise the best paragraph of the README */
+const SKEY='sm_sum_v1';let SUM=(()=>{const c=readCache(SKEY);return c&&Date.now()-c.t<TTL?c.d:{}})();
+const goodDesc=d=>{d=String(d||'').trim();return d.length>=30?d:''};
+function pickSummary(md,name){const nm=name.toLowerCase().replace(/[^a-z0-9]+/g,'');
+ const ps=String(md||'').replace(/\r/g,'').replace(/```[\s\S]*?```/g,'').replace(/<[^>]+>/g,' ').split(/\n\s*\n/)
+  .map(p=>p.split('\n').filter(l=>!/^\s*(#|!\[|\[!\[|[-*>|]|\d+\.)/.test(l)).join(' ').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/[*_`]/g,'').replace(/\s+/g,' ').trim()).filter(p=>p.length>=30);
+ if(!ps.length)return'';let best=ps[0],bs=-1;
+ ps.forEach(p=>{const s=(nm&&p.toLowerCase().replace(/[^a-z0-9]+/g,'').includes(nm)?2:0)+(/\b(is|are|allows|lets|helps|finds|builds|enables)\b/i.test(p)?1:0);if(s>bs){bs=s;best=p}});
+ const se=best.match(/[^.!?]+[.!?]+(\s|$)/g)||[best];let o='';for(const x of se){if(o&&(o+x).length>170)break;o+=x}
+ return o.trim().slice(0,220)}
 function loadRepos(){const c=readCache(REPO_KEY);
  if(c&&Date.now()-c.t<TTL)return Promise.resolve({list:c.d,live:true});
  return fetch('https://api.github.com/users/'+GH+'/repos?per_page=100&type=owner&sort=created&direction=asc',{headers:{Accept:'application/vnd.github+json'}})
@@ -551,13 +563,16 @@ $('page').addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
  if(b=q('.md a[href^="#"]')){e.preventDefault();const el=document.getElementById('user-content-'+decodeURIComponent(b.getAttribute('href').slice(1)));el&&el.scrollIntoView({behavior:RM?'auto':'smooth'})}});
 addEventListener('hashchange',route);
 
+function refresh(){if(cur){const k=PR.findIndex(p=>p.slug===cur.o.slug);if(k>=0){const ch=PR[k].en.d!==cur.o.en.d||PR[k].ar.d!==cur.o.ar.d;cur.o=PR[k];cur.i=k;if(ch)page();return}}render()}
+function enrich(){const need=PR.filter(p=>!(CURATED[p.repo]&&CURATED[p.repo].en&&CURATED[p.repo].en.d)&&!goodDesc(p.desc)&&SUM[p.repo]===undefined);if(!need.length)return;
+ Promise.all(need.map(p=>getTxt(RAW+p.repo+'/HEAD/README.md',RC,p.repo+'/README.md').then(x=>{SUM[p.repo]=pickSummary(x,p.repo)}).catch(()=>{SUM[p.repo]=''}))).then(()=>{store.set(SKEY,JSON.stringify({t:Date.now(),d:SUM}));applyRepos(JSON.parse(SIG),LIVE);refresh()})}
 /* ---- start: show what we already know at once, then read your GitHub for real ---- */
 lang=detect();theme=store.get('theme')==='light'?'light':'dark';R.dataset.theme=theme;
 const c0=readCache(REPO_KEY);applyRepos(c0?c0.d:fallbackRepos(),!!c0);
 setText();route();size();mT=performance.now();requestAnimationFrame(draw);
 loadRepos().then(({list,live})=>{if(JSON.stringify(list)===SIG&&live===LIVE)return;applyRepos(list,live);
  if(cur){const k=PR.findIndex(p=>p.slug===cur.o.slug);if(k>=0){cur.o=PR[k];cur.i=k;return}}
- route()});
+ route()}).then(enrich);
 setTimeout(()=>loadMarked().catch(()=>{}),1200);
 </script>
 </body>
