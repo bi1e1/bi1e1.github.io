@@ -76,15 +76,22 @@ main{overflow-wrap:break-word}
 @media (pointer:coarse){canvas{touch-action:pan-y}.btns button,.zm button{width:46px;height:46px}.tabs a,.sl a,.sl span{padding-block:10px}}
 @media (min-width:900px){main{padding-inline:28px}.grid{grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);align-items:start}.left{position:sticky;top:72px}.stage{height:clamp(480px,76vh,700px)}.cards{grid-template-columns:1fr}.file{max-width:860px}}
 @media (max-width:600px){h1{font-size:1.8rem}.card{padding:16px}.paper{padding:56px 16px 20px}.paper h1{padding-inline-end:0;font-size:1.5rem}.stamp{top:12px;inset-inline-end:12px;font-size:.9rem}.conf{top:12px;inset-inline-start:16px}.mug{width:90px;height:116px}.mug i{width:44px;height:44px}.dl>div{grid-template-columns:78px 1fr;font-size:.92rem}.ftab{padding:6px 14px}}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px}
+.meta{grid-column:1/-1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}.meta .chips{margin:10px 0}.chips li,.li{flex:none;white-space:nowrap}
+.btns button{min-width:40px;width:auto;padding:0 12px;white-space:nowrap}
+@media (min-width:900px){.stage{height:clamp(480px,calc(100vh - 230px),720px)}}
+@media (max-width:600px){.meta{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.meta .chips{flex-wrap:nowrap;margin:8px 0}.li small{display:none}.li{padding:6px 12px;order:-1}.stage{height:clamp(380px,calc(100svh - 230px),680px)}.tabs{padding:8px 0}.dl>div{grid-template-columns:92px 1fr}.dl dt{font-size:.85rem}}
+.stage{border:0;border-radius:0;background:none;overflow:visible}
+canvas{-webkit-mask-image:radial-gradient(ellipse 75% 72% at 50% 50%,#000 65%,transparent 100%);mask-image:radial-gradient(ellipse 75% 72% at 50% 50%,#000 65%,transparent 100%)}
+@media (max-width:600px){.stage{margin-inline:-16px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <main>
 <div id="home">
- <header class="top"><div><h1>Bilel K.</h1><ul class="chips" id="chips"></ul>
-  <a class="li" href="https://www.linkedin.com/in/bi-lel-9a2a203a5/" target="_blank" rel="noopener" aria-label="Bilel K. on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>Bilel K.</span><small>LinkedIn</small></a></div>
-  <div class="btns"><button id="bLang" type="button"></button><button id="bTheme" type="button"></button></div></header>
+ <header class="top"><h1>Bilel K.</h1><div class="btns"><button id="bLang" type="button"></button><button id="bTheme" type="button"></button></div><div class="meta"><ul class="chips" id="chips"></ul>
+  <a class="li" href="https://www.linkedin.com/in/bi-lel-9a2a203a5/" target="_blank" rel="noopener" aria-label="Bilel K. on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>Bilel K.</span><small>LinkedIn</small></a></div></header>
  <nav class="tabs" aria-label="Maps"><div><a id="tP" href="#projects"></a><a id="tI" href="#ideas"></a></div></nav>
  <div class="grid"><div class="left"><div class="stage"><canvas id="cv" role="img"></canvas><div class="hint" id="hint"></div><div class="zm"><button id="zi" type="button" aria-label="Zoom in">+</button><button id="zo" type="button" aria-label="Zoom out">−</button></div></div>
  <nav class="sl" id="sl"></nav></div>
@@ -95,14 +102,14 @@ main{overflow-wrap:break-word}
 <script>
 const $=i=>document.getElementById(i),R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const T={
-en:{dir:'ltr',lang:'عربي',lA:'Switch to Arabic',tA:'Switch light or dark mode',aria:'Interactive 3D star map of my projects',tP:'The road',tI:'My ideas',arrow:'←',back:'Back to the map',hint:'Drag to rotate · scroll to zoom · tap a star to open its case file',load:'Loading...',err:'Could not load this content right now. Please try again later.',
+en:{dir:'ltr',lang:'عربي',lA:'Switch to Arabic',tA:'Switch light or dark mode',aria:'Interactive 3D star map of my projects',tP:'The road',tI:'My ideas',arrow:'←',back:'Back to the map',hint:'Drag to rotate · tap a star to open it',load:'Loading...',err:'Could not load this content right now. Please try again later.',
  chips:['Cyber security','AI engineering','IT','Project management'],nodes:['Guessing game','Simple project','AI Engineer'],tag:{done:'finished',goal:'goal',idea:'idea'},
  ideaT:'Where the idea comes from',ref:'Surah An-Nahl, verse 16: “And <mark>by the stars they are guided</mark>.”',
  ideaP:['For centuries, travelers in the desert and at sea looked at the stars to find their way.','This map is built on that idea. Every star is <mark>a project I build</mark>, and each one is a landmark that guides me toward my goal: <mark>AI Engineer</mark>.','A star does not walk for me, but it shows me the direction. So I follow my stars one by one, and I <mark>go to the goal fast</mark>.'],
  how:{t:'How to read the map',p:'The map starts from my <mark>first real projects</mark> and ends at my goal: <mark>AI Engineer</mark>. Each project I finish adds <mark>a new star</mark> on the road.',i:[['k done','done','Bright star: a finished project. Tap it to open its case file.'],['k goal','goal','Dim ring: the goal at the end of the road.'],['l','solid','Solid line: the path already walked.'],['l dash','dash','Dashed line: the road still ahead.']]},
  sky:{t:'What is this sky?',p:'These stars are ideas I want to build one day. Each one is <mark>a seed of a project</mark>. When I start building an idea, it moves to the road and becomes <mark>a project star</mark>. Tap a star to read the idea.'},
  f:{no:'Case file No.',conf:'Confidential',st:'Status',cl:'Case closed',op:'Under investigation',by:'Detective',me:'Methods',su:'Summary',ev:'Exhibits: source files',rp:'Full report',sj:'Subject'}},
-ar:{dir:'rtl',lang:'EN',lA:'التبديل إلى الإنجليزية',tA:'تبديل الوضع الفاتح أو الداكن',aria:'خريطة نجوم ثلاثية الأبعاد لمشاريعي',tP:'الطريق',tI:'أفكاري',arrow:'→',back:'العودة إلى الخريطة',hint:'اسحب للتدوير · مرّر للتكبير · اضغط على نجمة لتفتح ملف قضيتها',load:'جارٍ التحميل...',err:'تعذّر تحميل المحتوى الآن. حاول لاحقًا.',
+ar:{dir:'rtl',lang:'EN',lA:'التبديل إلى الإنجليزية',tA:'تبديل الوضع الفاتح أو الداكن',aria:'خريطة نجوم ثلاثية الأبعاد لمشاريعي',tP:'الطريق',tI:'أفكاري',arrow:'→',back:'العودة إلى الخريطة',hint:'اسحب للتدوير · اضغط على نجمة لتفتحها',load:'جارٍ التحميل...',err:'تعذّر تحميل المحتوى الآن. حاول لاحقًا.',
  chips:['الأمن السيبراني','هندسة الذكاء الاصطناعي','تقنية المعلومات','إدارة المشاريع'],nodes:['لعبة التخمين','مشروع بسيط','مهندس ذكاء اصطناعي'],tag:{done:'مكتمل',goal:'الهدف',idea:'فكرة'},
  ideaT:'من أين جاءت الفكرة',ref:'سورة النحل، الآية 16',
  ideaP:['منذ قرون، كان المسافرون في الصحراء والبحر ينظرون إلى النجوم ليعرفوا طريقهم.','وهذه الخريطة مبنية على هذه الفكرة. كل نجمة <mark>مشروع أبنيه</mark>، وهي علامة تهديني نحو هدفي: <mark>مهندس ذكاء اصطناعي</mark>.','النجمة لا تمشي عني، لكنها تدلّني على الاتجاه. فأتبع نجومي واحدة بعد أخرى، وأتحرك <mark>نحو هدفي بسرعة</mark>.'],
@@ -117,14 +124,14 @@ const PR=[
  {slug:'guessing-game',repo:'guessing-game',files:['guessing-game.py','improve.py','interface_with_ai.py'],tags:['Python','Tkinter','CS50P'],en:{t:'Number Guessing Game',d:'A Python game where the computer picks a secret number and you find it with hints. Built in three versions that show how the project grew.'},ar:{t:'لعبة تخمين الأرقام',d:'لعبة بلغة Python يختار فيها الحاسوب رقمًا سريًا وتجده بمساعدة التلميحات. بُنيت بثلاث نسخ تُظهر كيف كبر المشروع.'}},
  {slug:'simple_project',repo:'simple_project',files:['phone_search.py','test_phone_search.py'],tags:['Python'],en:{t:'Phone Search',d:'A small Python program that finds a person’s name from a 10-digit phone number.'},ar:{t:'البحث برقم الهاتف',d:'برنامج Python صغير يجد اسم الشخص من رقم هاتفه المكوّن من 10 أرقام.'}},
  null];
-const CO=matchMedia('(pointer:coarse)').matches,COL=['#ffe6a0','#a9d6ff','#ff9d7a'],D=3.2,C=$('cv'),X=C.getContext('2d');
+const GR='αβγδεζηθ',CO=matchMedia('(pointer:coarse)').matches,COL=['#ffe6a0','#a9d6ff','#ff9d7a'],D=3.2,C=$('cv'),X=C.getContext('2d');
 let W=0,H=0,yaw=.6,pit=.3,vy=0,zoom=1,drag=null,moved=0,F=null,hits=[],mode='road',cur=null,lang=/^ar/i.test(navigator.language||'')?'ar':'en',ink,dim,line,glow,RC={},IC=null,FC={};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 /* ---------- 3D sky ---------- */
 let sd=11;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280,BG=[];
 for(let i=0;i<300;i++){const u=rnd()*2-1,a=rnd()*6.283,r=Math.sqrt(1-u*u);BG.push({p:[r*Math.cos(a)*1.6,u*1.6,r*Math.sin(a)*1.6],m:rnd(),c:['#ffffff','#cfe0ff','#ffe9c0'][i%3]})}
 for(let i=0;i<170;i++){const a=rnd()*6.283,y=(rnd()+rnd()+rnd()-1.5)*.35,r=Math.sqrt(Math.max(0,1-y*y)),x=Math.cos(a)*r,z=Math.sin(a)*r;BG.push({p:[x*1.6,(y*Math.cos(.7)-z*Math.sin(.7))*1.6,(y*Math.sin(.7)+z*Math.cos(.7))*1.6],m:rnd()*.6,c:'#aab8ff',mw:1})}
-const P=(i,n)=>[n>1?.7*Math.cos(i*2+.4)*(1-i*.12):0,n>1?.55-i*1.1/(n-1):0,.7*Math.sin(i*2+.4)];
+const P=(i,n)=>[n>1?Math.cos(i*2+.4)*(1-i*.1):0,n>1?.7-i*1.4/(n-1):0,.85*Math.sin(i*2+.4)];
 function nodes(){return mode==='ideas'?IDEAS.map((x,i)=>({n:x[lang],slug:x.slug,k:'idea',c:'#cdbfff',p:P(i,IDEAS.length)})):T[lang].nodes.map((n,i)=>({n,slug:PR[i]&&PR[i].slug,k:i<2?'done':'goal',c:COL[i],p:P(i,3)}))}
 function pr(p){const c=Math.cos(yaw),s=Math.sin(yaw),x1=p[0]*c-p[2]*s,z1=p[0]*s+p[2]*c,c2=Math.cos(pit),s2=Math.sin(pit),y1=p[1]*c2-z1*s2,z2=p[1]*s2+z1*c2,k=D/(D+z2),u=Math.min(W,H)*.4*zoom;return{x:W/2+x1*k*u,y:H/2+y1*k*u,z:z2,k}}
 function poly(f){X.beginPath();for(let i=0;i<=48;i++){const q=pr(f(i/48*6.2832));i?X.lineTo(q.x,q.y):X.moveTo(q.x,q.y)}X.stroke()}
@@ -132,18 +139,18 @@ function star(x,y,r,c,sd,sp,t){r*=1+.1*Math.sin(t*2.2+sd);const g=X.createRadial
  if(sp)for(let a=0;a<2;a++){const dx=a?0:1,dy=a?1:0,L=r*(a?7:11),lg=X.createLinearGradient(x-dx*L,y-dy*L,x+dx*L,y+dy*L);lg.addColorStop(0,c+'00');lg.addColorStop(.5,c+'ee');lg.addColorStop(1,c+'00');X.strokeStyle=lg;X.lineWidth=1.3;X.beginPath();X.moveTo(x-dx*L,y-dy*L);X.lineTo(x+dx*L,y+dy*L);X.stroke()}
  X.fillStyle='#fff';X.beginPath();X.arc(x,y,r*.55,0,7);X.fill()}
 function draw(ts){requestAnimationFrame(draw);if(!W||$('home').hidden)return;const t=RM?0:ts/1000;
- if(!drag){yaw+=vy;vy+=((RM?0:.0015)-vy)*.02}
+ if(!drag){yaw+=vy;vy+=((RM?0:.0006)-vy)*.02}
  X.clearRect(0,0,W,H);X.lineWidth=1;X.strokeStyle=line;X.globalAlpha=.3;
  [-.8,0,.8].forEach(f=>poly(a=>[1.6*Math.cos(f)*Math.cos(a),1.6*Math.sin(f),1.6*Math.cos(f)*Math.sin(a)]));
  for(let j=0;j<4;j++)poly(a=>[1.6*Math.cos(a)*Math.cos(j*.7854),1.6*Math.sin(a),1.6*Math.cos(a)*Math.sin(j*.7854)]);
  BG.forEach(b=>{const q=pr(b.p),sz=b.mw?.9:.7+b.m*1.6;X.globalAlpha=Math.min(1,(b.mw?.3:.3+.6*b.m)*(.4+q.k*.4));X.fillStyle=b.c;X.fillRect(q.x,q.y,sz,sz)});
- const Q=nodes().map(n=>({...n,q:pr(n.p)}));hits=[];
+ const Q=nodes().map((n,i)=>({...n,i,q:pr(n.p)}));hits=[];
  if(mode==='road')for(let i=0;i<Q.length-1;i++){const a=Q[i].q,b=Q[i+1].q,sol=i===0;X.globalAlpha=F&&F!==(sol?'solid':'dash')?.12:.85;X.strokeStyle=sol?glow:dim;X.lineWidth=sol?1.6:1.2;X.setLineDash(sol?[]:[4,6]);X.beginPath();X.moveTo(a.x,a.y);X.lineTo(b.x,b.y);X.stroke()}
  X.setLineDash([]);
- Q.slice().sort((a,b)=>b.q.z-a.q.z).forEach((n,i)=>{const q=n.q,r=(n.k==='goal'?5:n.k==='done'?4.2:3.2)*q.k*Math.min(1.4,zoom),dm=F&&(F==='done'||F==='goal'?F!==n.k:1);X.globalAlpha=dm?.2:Math.min(1,.55+q.k*.3);
+ Q.slice().sort((a,b)=>b.q.z-a.q.z).forEach((n,i)=>{const q=n.q,r=(n.k==='goal'?6:n.k==='done'?5.5:4.5)*q.k*Math.min(1.4,zoom),dm=F&&(F==='done'||F==='goal'?F!==n.k:1);X.globalAlpha=dm?.2:Math.min(1,.55+q.k*.3);
   if(n.k==='goal'){X.strokeStyle=n.c;X.setLineDash([3,5]);X.lineWidth=1.3;X.beginPath();X.arc(q.x,q.y,r*2.6+Math.sin(t*2)*1.5,0,7);X.stroke();X.setLineDash([]);star(q.x,q.y,r*.6,n.c,3,0,t)}else star(q.x,q.y,r,n.c,i*2.1,1,t);
   X.fillStyle=ink;X.font=`600 ${W<480?12:13}px "Readex Pro",system-ui,sans-serif`;X.textAlign='center';X.fillText(n.n,q.x,q.y+r*3.4+14);
-  X.fillStyle=dim;X.font='11px "Readex Pro",system-ui,sans-serif';X.fillText(T[lang].tag[n.k],q.x,q.y+r*3.4+29);
+  X.fillStyle=dim;X.font='11px "Readex Pro",system-ui,sans-serif';X.fillText(GR[n.i]+' · '+T[lang].tag[n.k],q.x,q.y+r*3.4+29);
   hits.push({x:q.x,y:q.y,r:Math.max(CO?40:28,r*5),slug:n.slug})});
  X.globalAlpha=1}
 function size(){const d=Math.min(devicePixelRatio||1,2);W=C.clientWidth;H=C.clientHeight;C.width=W*d;C.height=H*d;X.setTransform(d,0,0,d,0,0)}
